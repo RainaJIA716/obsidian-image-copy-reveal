@@ -45,3 +45,280 @@
   padding-inline: 0;
   font-size: var(--font-ui-small);
 }
+
+/* ─── Injected Toolbar for Images inside Visual Blocks & Image Scroll Gallery ─── */
+
+.tt-vblock .image-embed {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+}
+
+.tt-vblock .image-embed .embed-actions.icr-injected-actions,
+.isg-item .embed-actions.icr-injected-actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px;
+  border-radius: var(--radius-s, 6px);
+  background-color: color-mix(in srgb, var(--background-primary) 92%, transparent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+body:not(.is-mobile) .tt-vblock .image-embed:hover .embed-actions.icr-injected-actions,
+body:not(.is-mobile) .isg-item:hover .embed-actions.icr-injected-actions,
+.is-mobile .tt-vblock .image-embed .embed-actions.icr-injected-actions,
+.is-mobile .isg-item .embed-actions.icr-injected-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tt-vblock .image-embed .embed-actions.icr-injected-actions .embed-action,
+.isg-item .embed-actions.icr-injected-actions .embed-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+body:not(.is-mobile) .tt-vblock .image-embed .embed-actions.icr-injected-actions .embed-action:hover,
+body:not(.is-mobile) .isg-item .embed-actions.icr-injected-actions .embed-action:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.tt-vblock .image-embed .embed-actions.icr-injected-actions .embed-action svg,
+.isg-item .embed-actions.icr-injected-actions .embed-action svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ─── Bottom-left Image Caption Overlay ─────────────────────────────── */
+
+.image-embed {
+  position: relative;
+}
+
+.icr-image-caption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 3;
+  max-width: calc(100% - 20px);
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: rgba(18, 18, 20, 0.72);
+  color: #ffffff;
+  font-size: 12.5px;
+  line-height: 1.45;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  word-break: break-word;
+  transition: background-color 140ms ease;
+}
+
+body:not(.is-mobile) .icr-image-caption:hover {
+  background-color: rgba(18, 18, 20, 0.86);
+}
+
+/* ─── Caption & Image Editor Modals ─────────────────────────────────── */
+
+.icr-modal-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.icr-caption-input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.icr-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.icr-editor-modal {
+  width: min(620px, calc(100vw - 24px));
+}
+
+.icr-editor-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: 12px;
+  background-color: var(--background-secondary);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.icr-editor-canvas {
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.icr-editor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.icr-editor-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  height: auto;
+  cursor: pointer;
+}
+
+.icr-editor-chip.is-active {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.icr-editor-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  height: auto;
+  cursor: pointer;
+}
+
+.icr-editor-tool-ico {
+  display: inline-flex;
+  align-items: center;
+}
+
+.icr-editor-tool-ico svg {
+  width: 14px;
+  height: 14px;
+}
+
+.icr-editor-footer {
+  justify-content: space-between;
+}
+
+.icr-editor-dims {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.icr-editor-footer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ─── Toolbar Button Order & Visibility Settings ────────────────────── */
+
+.icr-settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.icr-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background-color: var(--background-secondary);
+  cursor: grab;
+  transition: opacity 120ms ease, box-shadow 120ms ease;
+}
+
+.icr-settings-row.is-hidden {
+  opacity: 0.5;
+}
+
+.icr-settings-row.is-dragging {
+  opacity: 0.35;
+  cursor: grabbing;
+}
+
+.icr-settings-row.is-drop-before {
+  box-shadow: inset 0 2px 0 0 var(--interactive-accent);
+}
+
+.icr-settings-row.is-drop-after {
+  box-shadow: inset 0 -2px 0 0 var(--interactive-accent);
+}
+
+.icr-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+  flex: 0 0 auto;
+}
+
+.icr-drag-handle svg {
+  width: 15px;
+  height: 15px;
+}
+
+.icr-settings-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background-color: var(--background-primary);
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+
+.icr-settings-ico svg {
+  width: 15px;
+  height: 15px;
+}
+
+.icr-settings-label {
+  flex: 1 1 auto;
+  font-size: 13.5px;
+  color: var(--text-normal);
+}
+
+.icr-settings-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+.icr-settings-controls button:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.icr-settings-toggle {
+  margin-left: 6px;
+  cursor: pointer;
+}
