@@ -224,13 +224,10 @@ function linkWidth(text) {
   return SIZE.test(size) ? parseInt(size, 10) : null;
 }
 
-/** The link target written in an embed or link, without subpath or size. */
-function linkpathOf(text) {
-  let m = text.match(WIKI_EMBED);
-  if (m) return m[2].split("#")[0];
-  m = text.match(MD_EMBED);
-  if (!m || !m[5]) return null;
-  let url = m[5];
+/** Normalize a Markdown link URL / img src so fragments and URI escapes match consistently. */
+function normalizeUrl(raw) {
+  if (!raw) return null;
+  let url = raw.trim();
   if (url.startsWith("<") && url.endsWith(">")) url = url.slice(1, -1).trim();
   try {
     url = decodeURI(url);
@@ -238,6 +235,15 @@ function linkpathOf(text) {
     // Leave a malformed escape as it was written.
   }
   return url.split("#")[0];
+}
+
+/** The link target written in an embed or link, without subpath or size. */
+function linkpathOf(text) {
+  let m = text.match(WIKI_EMBED);
+  if (m) return m[2].split("#")[0];
+  m = text.match(MD_EMBED);
+  if (!m || !m[5]) return null;
+  return normalizeUrl(m[5]);
 }
 
 /** What a link points at: the vault file, or the URL itself for remote images. */
@@ -268,7 +274,8 @@ function locateLink(app, embedEl) {
   const note = noteForEmbed(app, embedEl);
   const sourcePath = note?.path ?? "";
   const file = resolveFile(app, embedEl);
-  const want = file ?? embedEl.getAttribute("src");
+  const rawSrc = embedEl.getAttribute("src") || embedEl.querySelector("img")?.getAttribute("src");
+  const want = file ?? normalizeUrl(rawSrc);
   if (!want) return null;
 
   let pos = 0;

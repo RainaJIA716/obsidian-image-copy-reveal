@@ -1,10 +1,10 @@
 {
   "id": "image-copy-reveal",
   "name": "Image Copy and Reveal",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "minAppVersion": "1.13.0",
   "description": "Image toolbar, mobile/iPhone too: resize images, delete them with unused attachment files, convert/compress PNG/JPG screenshots to WebP, rename after note, show in Finder/Explorer, copy to clipboard.",
-  "author": "RainaJIA716",
+  "author": "yujia",
   "authorUrl": "https://github.com/RainaJIA716",
   "isDesktopOnly": false
 }
